@@ -25,13 +25,6 @@ export const trendingByGenre = [
         poster: "/images/posters/inside-out.jpg",
       },
       {
-        id: 4,
-        title: "Spider-Man: Across the Spider-Verse",
-        year: 2023,
-        rating: 8.6,
-        poster: "/images/posters/spiderman.jpg",
-      },
-      {
         id: 5,
         title: "Puss in Boots: The Last Wish",
         year: 2022,
@@ -78,6 +71,13 @@ export const trendingByGenre = [
         year: 2022,
         rating: 8.2,
         poster: "/images/posters/top-gun.jpg",
+      },
+      {
+        id: 11,
+        title: "Spider-Man: Across the Spider-Verse",
+        year: 2023,
+        rating: 8.6,
+        poster: "/images/posters/spiderman.jpg",
       },
     ],
   },
