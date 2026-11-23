@@ -1,0 +1,425 @@
+.amnis-home {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: #0F0613;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  perspective: 1400px;
+}
+
+/* Header */
+
+.landing-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 5%;
+}
+
+.landing-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: "Anton", sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* .landing-logo span {
+  width: 22px;
+  height: 1px;
+  background: #fff;
+} */
+
+.landing-tagline {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* Main content */
+
+.landing-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 0 90px;
+}
+
+.landing-heading {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin: 0 auto 65px;
+  padding: 0 20px;
+}
+
+.landing-heading > p {
+  margin-bottom: 18px;
+  color: #a99bb9;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.landing-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+
+.landing-heading > span {
+  display: block;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+}
+
+/* Carousel */
+
+.movie-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.movie-carousel-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: clamp(280px, 35vw, 410px);
+  transform-style: preserve-3d;
+}
+
+.landing-movie-card {
+  position: absolute;
+  width: clamp(350px, 23vw, 475px);
+  height: clamp(270px, 34vw, 390px);
+  border-radius: 5px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  background: #1b0d20;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.5);
+  will-change: transform, opacity;
+}
+
+.landing-movie-poster {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+}
+
+.active-movie-card:hover .landing-movie-poster {
+  transform: scale(1.045);
+}
+
+.landing-movie-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.35) 35%,
+    transparent 70%
+  );
+}
+
+.landing-movie-information {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px 18px;
+}
+
+.landing-movie-category {
+  margin-bottom: 8px;
+  color: #e5a51c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.landing-movie-information h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "DM Sans";
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.landing-movie-meta {
+  margin-top: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+}
+
+/* Liquid glass - shared by the card arrow, carousel arrows and Home button.
+   ::before = refraction + blur + tint, ::after = rim lighting.
+   Chrome / Edge get real refraction; other browsers fall back to blur. */
+
+.primary-home-button,
+.carousel-arrow,
+.landing-movie-arrow {
+  isolation: isolate;
+  border: none;
+  background: transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.carousel-arrow,
+.landing-movie-arrow {
+  position: relative;
+}
+
+.primary-home-button::before,
+.carousel-arrow::before,
+.landing-movie-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: blur(10px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(4px) url(#hero-liquid-glass) saturate(190%) brightness(1.12);
+  transition: background 0.3s ease;
+}
+
+.primary-home-button::after,
+.carousel-arrow::after,
+.landing-movie-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.75),
+    inset -1.5px -1.5px 1px -0.5px rgba(255, 255, 255, 0.35),
+    inset 0 0 12px 2px rgba(255, 255, 255, 0.1),
+    inset 0 -4px 8px -4px rgba(255, 255, 255, 0.18);
+}
+
+.primary-home-button > svg,
+.carousel-arrow > svg,
+.landing-movie-arrow > svg {
+  position: relative;
+  z-index: 3;
+}
+
+.primary-home-button:hover::before,
+.primary-home-button:focus-visible::before,
+.carousel-arrow:hover::before,
+.carousel-arrow:focus-visible::before,
+.landing-movie-arrow:hover::before,
+.landing-movie-arrow:focus-visible::before {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.primary-home-button:focus-visible,
+.carousel-arrow:focus-visible,
+.landing-movie-arrow:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+/* Individual button details */
+
+.landing-movie-arrow {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Carousel controls */
+
+.carousel-controls {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 45px;
+}
+
+.carousel-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+}
+
+.carousel-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.carousel-counter span {
+  width: 25px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-instruction {
+  margin-top: 15px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* Liquid glass Home button */
+
+.primary-home-button {
+  position: fixed;
+  right: 35px;
+  bottom: 35px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.primary-home-button:hover {
+  transform: scale(1.06);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .landing-header {
+    padding: 25px 6%;
+  }
+
+  .landing-tagline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .landing-content {
+    padding: 35px 0 100px;
+  }
+
+  .landing-heading {
+    margin-bottom: 45px;
+  }
+
+  .landing-heading h1 {
+    font-size: clamp(35px, 9vw, 48px);
+  }
+
+  .movie-carousel-stage {
+    height: 310px;
+  }
+
+  .landing-movie-card {
+    width: 190px;
+    height: 280px;
+  }
+
+  .landing-movie-information {
+    padding: 16px 13px;
+  }
+
+  .landing-movie-information h2 {
+    font-size: 19px;
+  }
+
+  .landing-movie-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .carousel-controls {
+    margin-top: 30px;
+  }
+
+  .primary-home-button {
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  .landing-movie-card {
+    width: 170px;
+    height: 250px;
+  }
+
+  .movie-carousel-stage {
+    height: 275px;
+  }
+
+  .landing-movie-information h2 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-movie-poster,
+  .landing-movie-arrow,
+  .carousel-arrow,
+  .primary-home-button,
+  .primary-home-button::before,
+  .carousel-arrow::before,
+  .landing-movie-arrow::before {
+    transition: none;
+  }
+}

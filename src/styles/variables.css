@@ -1,0 +1,34 @@
+:root {
+  /* Brand */
+  --color-primary: #71358a;
+  --color-primary-light: #a99bb9;
+  --color-accent: #e5a51c;
+
+  /* Backgrounds */
+  --color-background: #0F0613;
+  --color-surface: #1b0d20;
+  --color-surface-light: #302335;
+
+  /* Typography */
+  --color-text: #ffffff;
+  --color-text-muted: #a99fb1;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.18);
+
+  /* Glass effects */
+  --glass-background: rgba(20, 15, 25, 0.55);
+  --glass-blur: 15px;
+
+  /* Typography */
+  --font-main: 'DM Sans';
+  --font-display: 'Anton';
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-padding: 4rem;
+
+  /* Transitions */
+  --transition-fast: 0.3s ease;
+  --transition-smooth: 0.7s ease;
+}

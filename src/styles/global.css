@@ -1,0 +1,56 @@
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main), sans-serif;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: var(--font-main), sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+/* select */
+select option {
+  background-color: #1b0d20;
+  color: #ffffff;
+}
+
+select option:checked {
+  background-color: #71358a;
+  color: #ffffff;
+}
