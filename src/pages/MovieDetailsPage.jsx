@@ -101,7 +101,7 @@ function MovieDetailsPage() {
     updateReview,
   } = useProfileReviews();
 
-  // Only reviews belonging to this movie.
+  // Specific reviews belonging to this movie.
   const reviewsList = reviews.filter(
     (review) => String(review.movieId) === String(id)
   );
@@ -242,7 +242,7 @@ function MovieDetailsPage() {
     return { stars, percentage, count };
   });
 
-  // Responsive title sizing based on movie title length.
+// For responsiveness
   const titleSize =
     movie.title.length > 35
       ? "text-4xl sm:text-5xl md:text-6xl"
@@ -279,7 +279,6 @@ function MovieDetailsPage() {
                 Movie details
               </p>
 
-              {/* Responsive movie title */}
               <h1
                 className={`mb-5 font-anton uppercase leading-[1.05] text-white ${titleSize}`}
               >
@@ -306,7 +305,7 @@ function MovieDetailsPage() {
 
               <style>{watchGlassCSS}</style>
 
-              {/* SVG liquid glass filter */}
+            
               <svg
                 aria-hidden="true"
                 width="0"
@@ -345,7 +344,7 @@ function MovieDetailsPage() {
                 </filter>
               </svg>
 
-              {/* Liquid glass watchlist button */}
+             
               <div className="relative z-30 inline-block">
 
                 <div
@@ -353,13 +352,12 @@ function MovieDetailsPage() {
                     savedStatus ? "lg-watch-saved" : ""
                   }`}
                 >
-                  {/* Glass refraction */}
+                
                   <span
                     className="lg-watch-distort"
                     aria-hidden="true"
                   />
 
-                  {/* Glass rim lighting */}
                   <span
                     className="lg-watch-rim"
                     aria-hidden="true"

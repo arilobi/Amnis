@@ -1,3 +1,4 @@
+// Mock data for featured movies
 export const featuredMovies = [
   {
     id: 1,

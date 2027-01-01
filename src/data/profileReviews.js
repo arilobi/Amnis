@@ -1,4 +1,4 @@
-
+// Mock data for user reviews
 export const CURRENT_USER_ID = "current-user";
 
 const STORAGE_KEY = "amnis-reviews";

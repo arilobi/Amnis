@@ -39,11 +39,7 @@ const socialLinks = [
   },
 ];
 
-/*
-  Liquid glass layers for the social buttons.
-  - Chrome / Edge get real refraction through the SVG filter.
-  - Other browsers ignore the url() line and keep the blur fallback.
-*/
+// Styling for the glass effect on social media icons
 const glassCSS = `
   .lg-social-distort {
     position: absolute;
@@ -95,7 +91,7 @@ function Footer() {
     >
       <style>{glassCSS}</style>
 
-      {/* SVG filter that bends the background behind the glass */}
+  
       <svg
         aria-hidden="true"
         width="0"
@@ -206,13 +202,10 @@ function Footer() {
                 boxShadow: "0 6px 16px rgba(0,0,0,0.35)",
               }}
             >
-              {/* 1. Refraction + blur */}
               <span className="lg-social-distort" aria-hidden="true" />
 
-              {/* 2. Barely-there tint (brightens on hover) */}
               <span className="lg-social-tint" aria-hidden="true" />
 
-              {/* 3. Rim lighting + top sheen */}
               <span
                 aria-hidden="true"
                 style={{

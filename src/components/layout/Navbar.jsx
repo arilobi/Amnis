@@ -9,11 +9,6 @@ const navLinks = [
   { name: "Profile", href: "/profile" },
 ];
 
-/*
-  Liquid glass layers.
-  - Browsers that support url() in backdrop-filter (Chrome / Edge) get real
-    refraction. Others ignore the last declaration and keep the blur fallback.
-*/
 const glassCSS = `
   .lg-distort {
     position: absolute;
@@ -64,7 +59,6 @@ function Navbar() {
     >
       <style>{glassCSS}</style>
 
-      {/* SVG filter that bends the background behind the glass */}
       <svg
         aria-hidden="true"
         width="0"
@@ -97,7 +91,6 @@ function Navbar() {
         </filter>
       </svg>
 
-      {/* Liquid glass navbar */}
       <div
         onMouseLeave={() => setHoveredLink(null)}
         style={{
@@ -113,10 +106,10 @@ function Navbar() {
           boxShadow: "0 10px 32px rgba(0,0,0,0.28)",
         }}
       >
-        {/* 1. Refraction + blur layer (kept separate so the hover pill can blur too) */}
+  
         <div className="lg-distort" aria-hidden="true" />
 
-        {/* 2. Barely-there tint */}
+   
         <div
           aria-hidden="true"
           style={{
@@ -132,7 +125,7 @@ function Navbar() {
           }}
         />
 
-        {/* 3. Rim lighting + top sheen */}
+
         <div
           aria-hidden="true"
           style={{
@@ -152,7 +145,7 @@ function Navbar() {
           }}
         />
 
-        {/* Individual navigation links */}
+    
         {navLinks.map((link) => {
           const isHovered = hoveredLink === link.name;
 
@@ -176,7 +169,7 @@ function Navbar() {
                 cursor: "pointer",
               }}
             >
-              {/* One shared liquid glass pill that glides between links */}
+              {/* Hover pill */}
               <AnimatePresence>
                 {isHovered && (
                   <motion.div

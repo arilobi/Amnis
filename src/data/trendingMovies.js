@@ -1,3 +1,4 @@
+// Mock data for trending movies by genre
 export const trendingByGenre = [
   {
     id: 16,
