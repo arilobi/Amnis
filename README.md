@@ -181,5 +181,5 @@ The project is actively being developed, and its features and functionality will
 
 ---
 
-**AMNIS**  
-*Discover. Collect. Remember.*
+**CONTACT**  
+*marionnabulobi@gmail.com*
